@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>API Matemática</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+
+<div class="max-w-4xl mx-auto">
+  <h1 class="text-3xl font-bold mb-6">Sistema Matemático</h1>
+
+  <div class="bg-white p-4 rounded-2xl shadow mb-6">
+    <h2 class="text-xl mb-2">Criar Usuário</h2>
+    <input id="name" placeholder="Nome" class="border p-2 mr-2">
+    <input id="email" placeholder="Email" class="border p-2 mr-2">
+    <button onclick="createUser()" class="bg-blue-500 text-white px-4 py-2 rounded">Criar</button>
+  </div>
+
+  <div class="bg-white p-4 rounded-2xl shadow mb-6">
+    <h2 class="text-xl mb-2">Usuários</h2>
+    <button onclick="loadUsers()" class="bg-green-500 text-white px-4 py-2 rounded mb-2">Carregar</button>
+    <ul id="users"></ul>
+  </div>
+
+  <div class="bg-white p-4 rounded-2xl shadow mb-6">
+    <h2 class="text-xl mb-2">Criar Problema</h2>
+    <input id="title" placeholder="Título" class="border p-2 mr-2">
+    <input id="difficulty" placeholder="Dificuldade" class="border p-2 mr-2">
+    <button onclick="createProblem()" class="bg-purple-500 text-white px-4 py-2 rounded">Criar</button>
+  </div>
+
+  <div class="bg-white p-4 rounded-2xl shadow">
+    <h2 class="text-xl mb-2">Problemas</h2>
+    <button onclick="loadProblems()" class="bg-green-500 text-white px-4 py-2 rounded mb-2">Carregar</button>
+    <ul id="problems"></ul>
+  </div>
+</div>
+
+<script>
+const API = "http://localhost:3000";
+
+async function createUser(){
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+
+  await fetch(`${API}/users`,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({name,email})
+  });
+
+  alert("Usuário criado");
+  loadUsers();
+}
+
+async function loadUsers(){
+  const res = await fetch(`${API}/users`);
+  const data = await res.json();
+
+  const list = document.getElementById("users");
+  list.innerHTML = "";
+
+  data.forEach(u=>{
+    list.innerHTML += `<li>${u.name} - ${u.email}</li>`;
+  });
+}
+
+async function createProblem(){
+  const title = document.getElementById("title").value;
+  const difficulty = document.getElementById("difficulty").value;
+
+  await fetch(`${API}/problems`,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({title,difficulty})
+  });
+
+  alert("Problema criado");
+  loadProblems();
+}
+
+async function loadProblems(){
+  const res = await fetch(`${API}/problems`);
+  const data = await res.json();
+
+  const list = document.getElementById("problems");
+  list.innerHTML = "";
+
+  data.forEach(p=>{
+    list.innerHTML += `<li>${p.title} - ${p.difficulty}</li>`;
+  });
+}
+</script>
+
+</body>
+</html>
